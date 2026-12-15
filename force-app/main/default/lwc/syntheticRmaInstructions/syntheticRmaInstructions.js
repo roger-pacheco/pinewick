@@ -19,6 +19,7 @@ import linesLabel from '@salesforce/label/c.Synthetic_Rma_Instructions_Lines_Lab
 import linesHeading from '@salesforce/label/c.Synthetic_Rma_Instructions_Lines_Heading';
 import lineLabel from '@salesforce/label/c.Synthetic_Rma_Instructions_Line_Label';
 import quantityLabel from '@salesforce/label/c.Synthetic_Rma_Instructions_Quantity_Label';
+import methodLabel from '@salesforce/label/c.Synthetic_Rma_Instructions_Method_Label';
 import shippingItem from '@salesforce/label/c.Synthetic_Rma_Instructions_Shipping_Item';
 import hazmatItem from '@salesforce/label/c.Synthetic_Rma_Instructions_Hazmat_Item';
 import shippingMethodTitle from '@salesforce/label/c.Synthetic_Rma_Instructions_Shipping_Method_Title';
@@ -87,7 +88,7 @@ const SCENARIO_OPTIONS = [
 const LABELS = {
     kicker, title, intro, demoBadge, demoNoticeHeading, demoNotice, scenarioLabel,
     sameDayNote, approvalLabel, approvalNote, linesLabel, linesHeading, lineLabel,
-    quantityLabel, homeBranchLabel, expectedArrivalLabel, requestStatusHeading,
+    quantityLabel, methodLabel, homeBranchLabel, expectedArrivalLabel, requestStatusHeading,
     requestReferenceLabel, requestReferenceValue, rmaNumberLabel, submitButton,
     responseButton, reconcileButton, resetButton, creditHeading, creditNote, footer
 };

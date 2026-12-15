@@ -17,6 +17,7 @@ vm.runInNewContext(testableSource, sandbox, { filename: componentPath });
 const Component = sandbox.module.exports;
 const component = new Component();
 
+assert.equal(component.labels.methodLabel, 'Synthetic_Rma_Instructions_Method_Label');
 assert.equal(component.returnLines[0].route, 'ship');
 assert.equal(component.returnLines[1].route, 'dropoff');
 assert.equal(component.returnLines[1].isDropOff, true);
