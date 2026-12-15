@@ -1,0 +1,120 @@
+<template>
+    <lightning-card title={labels.title} icon-name="standard:approval">
+        <div class="slds-card__body slds-card__body_inner">
+            <div class="slds-notify slds-notify_alert slds-alert_info" role="note">
+                <span class="slds-assistive-text">{labels.badge}</span>
+                <p>{labels.notice}</p>
+            </div>
+
+            <section class="slds-box slds-m-top_medium" aria-label={labels.summaryHeading}>
+                <h2 class="slds-text-heading_small slds-m-bottom_small">{labels.summaryHeading}</h2>
+                <dl class="slds-grid slds-wrap slds-gutters">
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-m-bottom_small">
+                        <dt class="slds-text-title_caps">{labels.claimRefLabel}</dt>
+                        <dd>{labels.claimRefValue}</dd>
+                    </div>
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-m-bottom_small">
+                        <dt class="slds-text-title_caps">{labels.orderLabel}</dt>
+                        <dd>{labels.orderValue}</dd>
+                    </div>
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-m-bottom_small">
+                        <dt class="slds-text-title_caps">{labels.productLabel}</dt>
+                        <dd>{labels.productValue}</dd>
+                    </div>
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-m-bottom_small">
+                        <dt class="slds-text-title_caps">{labels.serialLabel}</dt>
+                        <dd>{labels.serialValue}</dd>
+                    </div>
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-m-bottom_small">
+                        <dt class="slds-text-title_caps">{labels.serviceDateLabel}</dt>
+                        <dd>{labels.serviceDateValue}</dd>
+                    </div>
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-m-bottom_small">
+                        <dt class="slds-text-title_caps">{labels.evidenceLabel}</dt>
+                        <dd>{labels.evidenceValue}</dd>
+                    </div>
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-m-bottom_small">
+                        <dt class="slds-text-title_caps">{labels.manufacturerLabel}</dt>
+                        <dd>{labels.manufacturerValue}</dd>
+                    </div>
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-m-bottom_small">
+                        <dt class="slds-text-title_caps">{labels.ruleLabel}</dt>
+                        <dd>{labels.ruleValue}</dd>
+                    </div>
+                </dl>
+            </section>
+
+            <section class="slds-box slds-theme_shade slds-m-top_medium" aria-live="polite">
+                <h2 class="slds-text-heading_small">{labels.buyerStatusHeading}</h2>
+                <p>{buyerStatus}</p>
+            </section>
+
+            <section class="slds-box slds-m-top_medium" aria-label={labels.staffHeading}>
+                <h2 class="slds-text-heading_small">{labels.staffHeading}</h2>
+                <p>{decisionStatus}</p>
+                <lightning-textarea
+                    label={labels.reasonLabel}
+                    value={decisionReason}
+                    onchange={handleReasonChange}
+                    disabled={decisionActionsDisabled}
+                    required>
+                </lightning-textarea>
+                <template if:true={hasValidationMessage}>
+                    <p class="slds-text-color_error slds-m-top_x-small" role="alert">{validationMessage}</p>
+                </template>
+                <div class="slds-button-group slds-m-top_medium" role="group" aria-label={labels.staffHeading}>
+                    <lightning-button
+                        label={labels.approveButton}
+                        variant="brand"
+                        data-action="approve"
+                        onclick={handleDecision}
+                        disabled={decisionActionsDisabled}>
+                    </lightning-button>
+                    <lightning-button
+                        label={labels.rejectButton}
+                        variant="destructive"
+                        data-action="reject"
+                        onclick={handleDecision}
+                        disabled={decisionActionsDisabled}>
+                    </lightning-button>
+                    <lightning-button
+                        label={labels.resetButton}
+                        variant="neutral"
+                        onclick={handleReset}>
+                    </lightning-button>
+                </div>
+            </section>
+
+            <template if:true={showDecisionDetails}>
+                <section class="slds-box slds-m-top_medium" aria-label={labels.staffHeading}>
+                    <dl class="slds-grid slds-wrap slds-gutters">
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-m-bottom_small">
+                            <dt class="slds-text-title_caps">{labels.approverLabel}</dt>
+                            <dd>{labels.approverValue}</dd>
+                        </div>
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-m-bottom_small">
+                            <dt class="slds-text-title_caps">{labels.timeLabel}</dt>
+                            <dd>{labels.timeValue}</dd>
+                        </div>
+                        <div class="slds-col slds-size_1-of-1 slds-m-bottom_small">
+                            <dt class="slds-text-title_caps">{labels.reasonLabel}</dt>
+                            <dd>{decisionReason}</dd>
+                        </div>
+                    </dl>
+                </section>
+            </template>
+
+            <section class="slds-box slds-theme_info slds-m-top_medium" aria-live="polite">
+                <h2 class="slds-text-heading_small">{labels.gateHeading}</h2>
+                <p>{gateStatus}</p>
+                <lightning-button
+                    class="slds-m-top_small"
+                    label={labels.gateButton}
+                    variant="brand-outline"
+                    onclick={handleGateCheck}>
+                </lightning-button>
+            </section>
+            <p class="slds-text-body_small slds-m-top_medium">{labels.footer}</p>
+        </div>
+    </lightning-card>
+</template>
