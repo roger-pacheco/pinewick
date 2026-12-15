@@ -138,11 +138,17 @@ export default class SyntheticReturnApprovalReview extends LightningElement {
     }
 
     handleFeeExceptionReasonChange(event) {
+        if (this.recordedDecision !== 'pending') {
+            return;
+        }
         this.feeExceptionReason = event.target.value;
         this.validationMessage = '';
     }
 
     handleDecisionReasonChange(event) {
+        if (this.recordedDecision !== 'pending') {
+            return;
+        }
         this.decisionReason = event.target.value;
         this.validationMessage = '';
     }

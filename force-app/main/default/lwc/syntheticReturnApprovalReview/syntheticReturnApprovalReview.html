@@ -64,6 +64,7 @@
                     label={labels.exceptionReasonLabel}
                     value={feeExceptionReason}
                     onchange={handleFeeExceptionReasonChange}
+                    disabled={decisionActionsDisabled}
                     required>
                 </lightning-textarea>
                 <p class="slds-text-body_small slds-m-top_x-small">{labels.noFeeEditNotice}</p>
@@ -75,6 +76,7 @@
                     label={labels.decisionReasonLabel}
                     value={decisionReason}
                     onchange={handleDecisionReasonChange}
+                    disabled={decisionActionsDisabled}
                     required>
                 </lightning-textarea>
                 <template if:true={hasValidationMessage}>

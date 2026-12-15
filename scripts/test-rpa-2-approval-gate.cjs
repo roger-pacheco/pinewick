@@ -32,6 +32,10 @@ assert.equal(component.canRecordDecision, true);
 component.handleDecision({ currentTarget: { dataset: { action: 'approve' } } });
 assert.equal(component.recordedDecision, 'approved');
 assert.equal(component.rmaGateDisabled, false);
+component.handleDecisionReasonChange({ target: { value: 'Changed after decision' } });
+component.handleFeeExceptionReasonChange({ target: { value: 'Changed after decision' } });
+assert.equal(component.decisionReason, 'Synthetic approval reason');
+assert.equal(component.feeExceptionReason, 'Synthetic exception reason');
 component.handleSimulateRma();
 assert.equal(component.rmaGateSimulated, true);
 
