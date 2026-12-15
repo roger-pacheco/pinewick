@@ -1,0 +1,41 @@
+<template>
+    <lightning-card title={labels.title} icon-name="standard:case">
+        <div class="slds-card__body slds-card__body_inner">
+            <div class="slds-notify slds-notify_alert slds-alert_info" role="note">
+                <span class="slds-assistive-text">{labels.badge}</span>
+                <p>{labels.notice}</p>
+            </div>
+
+            <div class="slds-grid slds-wrap slds-gutters slds-m-top_medium">
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                    <lightning-combobox
+                        label={labels.filterType}
+                        value={workType}
+                        options={workTypeOptions}
+                        onchange={handleWorkTypeChange}>
+                    </lightning-combobox>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                    <lightning-combobox
+                        label={labels.filterBranch}
+                        value={branch}
+                        options={branchOptions}
+                        onchange={handleBranchChange}>
+                    </lightning-combobox>
+                </div>
+            </div>
+
+            <p class="slds-text-body_small slds-m-top_small">{labels.agingNote}</p>
+
+            <div class="slds-m-top_medium slds-scrollable_x">
+                <lightning-datatable
+                    key-field="key"
+                    data={visibleRows}
+                    columns={columns}
+                    hide-checkbox-column>
+                </lightning-datatable>
+            </div>
+            <p class="slds-text-body_small slds-m-top_medium">{labels.footer}</p>
+        </div>
+    </lightning-card>
+</template>
