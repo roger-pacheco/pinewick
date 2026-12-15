@@ -16,7 +16,7 @@
 
         <section class="scenario" aria-label={labels.scenarioLabel}>
             <label for="scenario-select">{labels.scenarioLabel}</label>
-            <select id="scenario-select" value={selectedScenario} onchange={handleScenarioChange}>
+            <select id="scenario-select" value={selectedScenario} onchange={handleScenarioChange} disabled={isRequestLocked}>
                 <template for:each={scenarioOptions} for:item="option">
                     <option key={option.value} value={option.value}>{option.label}</option>
                 </template>
@@ -71,7 +71,7 @@
                 <span class={statusClass}>{statusDisplay}</span>
             </div>
             <p>{statusMessage}</p>
-            <p class="reference"><span class="field-label">{labels.requestReferenceLabel}</span> {labels.requestReferenceValue}</p>
+            <p class="reference"><span class="field-label">{labels.requestReferenceLabel}</span> {requestReferenceDisplay}</p>
             <template if:true={hasRmaNumber}>
                 <p class="rma-number"><span class="field-label">{labels.rmaNumberLabel}</span> <strong>{rmaNumberDisplay}</strong></p>
             </template>
@@ -89,7 +89,7 @@
                         {labels.reconcileButton}
                     </button>
                 </template>
-                <button class="button text-button" type="button" onclick={handleReset}>
+                <button class="button text-button" type="button" onclick={handleReset} disabled={isRequestLocked}>
                     {labels.resetButton}
                 </button>
             </div>

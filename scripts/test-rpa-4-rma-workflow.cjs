@@ -6,7 +6,12 @@ const path = require('node:path');
 const componentPath = path.join(__dirname, '../force-app/main/default/lwc/syntheticRmaInstructions/syntheticRmaInstructions.js');
 const componentSource = fs.readFileSync(componentPath, 'utf8');
 const labelImports = [...componentSource.matchAll(/^import\s+(\w+)\s+from\s+'@salesforce\/label\/c\.([\w]+)';\s*$/gm)];
-const labelStubs = labelImports.map(([, localName, apiName]) => `const ${localName} = ${JSON.stringify(apiName)};`).join('\n');
+const labelStubs = labelImports.map(([, localName, apiName]) => {
+    const value = apiName === 'Synthetic_Rma_Instructions_Request_Reference_Value'
+        ? 'DEMO-REQ-{0} · local fixture only'
+        : apiName;
+    return `const ${localName} = ${JSON.stringify(value)};`;
+}).join('\n');
 const withoutImports = componentSource
     .replace(/^import\s+\{\s*LightningElement\s*\}\s+from\s+'lwc';\s*$/m, '')
     .replace(/^import\s+\w+\s+from\s+'@salesforce\/label\/c\.[\w]+';\s*$/gm, '')
@@ -25,28 +30,39 @@ assert.equal(component.submitDisabled, false);
 component.handleSubmitDemo();
 assert.equal(component.requestState, 'requested');
 assert.equal(component.submitDisabled, true);
-const requestReference = component.labels.requestReferenceValue;
+const initialRequestReference = component.requestReferenceDisplay;
+assert.equal(initialRequestReference, 'DEMO-REQ-01 · local fixture only');
 component.handleSubmitDemo();
 assert.equal(component.requestState, 'requested');
-assert.equal(component.labels.requestReferenceValue, requestReference);
+assert.equal(component.requestReferenceDisplay, initialRequestReference);
 component.handleResolveResponse();
 assert.equal(component.requestState, 'issued');
 assert.equal(component.rmaNumber, 'Synthetic_Rma_Instructions_Rma_Number_Value');
 
 component.handleReset();
+assert.equal(component.requestReferenceDisplay, 'DEMO-REQ-02 · local fixture only');
 component.handleScenarioChange({ currentTarget: { value: 'ambiguous' } });
 component.handleSubmitDemo();
 component.handleResolveResponse();
 assert.equal(component.requestState, 'ambiguous');
 assert.equal(component.submitDisabled, true);
 assert.equal(component.showReconcileAction, true);
+const ambiguousRequestReference = component.requestReferenceDisplay;
+const ambiguousSubmitAttempts = component.submitAttempts;
+component.handleReset();
+component.handleScenarioChange({ currentTarget: { value: 'success' } });
+assert.equal(component.requestState, 'ambiguous');
+assert.equal(component.selectedScenario, 'ambiguous');
+assert.equal(component.requestReferenceDisplay, ambiguousRequestReference);
 component.handleSubmitDemo();
+assert.equal(component.submitAttempts, ambiguousSubmitAttempts);
 assert.equal(component.requestState, 'ambiguous');
 component.handleReconcile();
 assert.equal(component.requestState, 'issued');
-assert.equal(component.labels.requestReferenceValue, requestReference);
+assert.equal(component.requestReferenceDisplay, ambiguousRequestReference);
 
 component.handleReset();
+assert.equal(component.requestReferenceDisplay, 'DEMO-REQ-03 · local fixture only');
 component.handleScenarioChange({ currentTarget: { value: 'failure' } });
 component.handleSubmitDemo();
 component.handleResolveResponse();

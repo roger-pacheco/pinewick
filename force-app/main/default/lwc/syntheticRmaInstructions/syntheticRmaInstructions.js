@@ -96,6 +96,7 @@ const LABELS = {
 export default class SyntheticRmaInstructions extends LightningElement {
     selectedScenario = 'success';
     requestState = 'notSubmitted';
+    requestSequence = 1;
     expectedArrivalDate = '';
     rmaNumber = '';
     submitAttempts = 0;
@@ -106,6 +107,14 @@ export default class SyntheticRmaInstructions extends LightningElement {
 
     get scenarioOptions() {
         return SCENARIO_OPTIONS;
+    }
+
+    get requestReferenceDisplay() {
+        return requestReferenceValue.replace('{0}', String(this.requestSequence).padStart(2, '0'));
+    }
+
+    get isRequestLocked() {
+        return this.requestState === 'requested' || this.requestState === 'ambiguous';
     }
 
     get returnLines() {
@@ -186,12 +195,16 @@ export default class SyntheticRmaInstructions extends LightningElement {
     }
 
     handleScenarioChange(event) {
+        if (this.isRequestLocked) {
+            return;
+        }
         const nextScenario = event.currentTarget.value;
         if (!SCENARIO_OPTIONS.some((option) => option.value === nextScenario)) {
             return;
         }
+        const startsNewRequest = this.requestState !== 'notSubmitted';
         this.selectedScenario = nextScenario;
-        this.resetWorkflow();
+        this.resetWorkflow(startsNewRequest);
     }
 
     handleExpectedArrivalChange(event) {
@@ -230,10 +243,16 @@ export default class SyntheticRmaInstructions extends LightningElement {
     }
 
     handleReset() {
-        this.resetWorkflow();
+        if (this.isRequestLocked) {
+            return;
+        }
+        this.resetWorkflow(this.requestState !== 'notSubmitted');
     }
 
-    resetWorkflow() {
+    resetWorkflow(startNewRequest = false) {
+        if (startNewRequest) {
+            this.requestSequence += 1;
+        }
         this.requestState = 'notSubmitted';
         this.rmaNumber = '';
         this.submitAttempts = 0;
