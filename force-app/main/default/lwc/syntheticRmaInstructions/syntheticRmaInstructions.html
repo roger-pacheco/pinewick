@@ -77,7 +77,7 @@
             </template>
             <div class="actions">
                 <button class="button primary" type="button" onclick={handleSubmitDemo} disabled={submitDisabled}>
-                    {labels.submitButton}
+                    {submitButtonDisplay}
                 </button>
                 <template if:true={showResponseAction}>
                     <button class="button secondary" type="button" onclick={handleResolveResponse}>

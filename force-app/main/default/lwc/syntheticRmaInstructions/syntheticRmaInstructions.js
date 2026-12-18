@@ -49,6 +49,7 @@ import requestReferenceValue from '@salesforce/label/c.Synthetic_Rma_Instruction
 import rmaNumberLabel from '@salesforce/label/c.Synthetic_Rma_Instructions_Rma_Number_Label';
 import rmaNumberValue from '@salesforce/label/c.Synthetic_Rma_Instructions_Rma_Number_Value';
 import submitButton from '@salesforce/label/c.Synthetic_Rma_Instructions_Submit_Button';
+import submittingButton from '@salesforce/label/c.Synthetic_Rma_Instructions_Submitting_Button';
 import responseButton from '@salesforce/label/c.Synthetic_Rma_Instructions_Response_Button';
 import reconcileButton from '@salesforce/label/c.Synthetic_Rma_Instructions_Reconcile_Button';
 import resetButton from '@salesforce/label/c.Synthetic_Rma_Instructions_Reset_Button';
@@ -176,6 +177,10 @@ export default class SyntheticRmaInstructions extends LightningElement {
     get submitDisabled() {
         return this.selectedScenario === 'approvalPending'
             || this.requestState !== 'notSubmitted';
+    }
+
+    get submitButtonDisplay() {
+        return this.requestState === 'requested' ? submittingButton : submitButton;
     }
 
     get showResponseAction() {
