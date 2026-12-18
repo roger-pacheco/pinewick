@@ -1,0 +1,81 @@
+<template>
+    <section class="preview" aria-labelledby="fee-title">
+        <p class="eyebrow">{labels.kicker}</p>
+        <header class="heading">
+            <div>
+                <h1 id="fee-title">{labels.title}</h1>
+                <p class="intro">{labels.intro}</p>
+            </div>
+            <span class="badge">{labels.badge}</span>
+        </header>
+
+        <aside class="notice" role="note">
+            <strong>{labels.policyHeading}</strong>
+            <p>{labels.policyNote}</p>
+        </aside>
+
+        <div class="scenario-control">
+            <label for="scenario-select">{labels.scenarioLabel}</label>
+            <select id="scenario-select" value={selectedScenario} onchange={handleScenarioChange}>
+                <template for:each={scenarioOptions} for:item="option">
+                    <option key={option.value} value={option.value}>{option.label}</option>
+                </template>
+            </select>
+        </div>
+
+        <section class="scenario-summary" aria-live="polite">
+            <div>
+                <span class="field-label">{labels.scenarioHeading}</span>
+                <strong>{selectedScenarioLabel}</strong>
+            </div>
+            <p>{labels.selectionNote}</p>
+        </section>
+
+        <section class="line-list" aria-label={labels.lineListLabel}>
+            <template for:each={feeLines} for:item="line">
+                <article key={line.key} class="line-card">
+                    <div class="line-header">
+                        <div>
+                            <span class="field-label">{labels.lineLabel}</span>
+                            <h2>{line.name}</h2>
+                        </div>
+                        <span class={line.statusClass}>{line.treatmentLabel}</span>
+                    </div>
+                    <dl class="facts">
+                        <div>
+                            <dt>{labels.quantityLabel}</dt>
+                            <dd>{line.quantity}</dd>
+                        </div>
+                        <div>
+                            <dt>{labels.extendedLabel}</dt>
+                            <dd>{line.extendedDisplay}</dd>
+                        </div>
+                        <div>
+                            <dt>{labels.demoRateLabel}</dt>
+                            <dd>{line.rateDisplay}</dd>
+                        </div>
+                        <div class="fee-cell">
+                            <dt>{labels.feeLabel}</dt>
+                            <dd>{line.feeDisplay}</dd>
+                        </div>
+                    </dl>
+                    <p class="reason">{line.reasonText}</p>
+                </article>
+            </template>
+        </section>
+
+        <section class="total-card" aria-live="polite">
+            <div>
+                <span class="field-label">{labels.totalLabel}</span>
+                <p>{labels.totalCaption}</p>
+            </div>
+            <strong class="total-value">{totalFeeDisplay}</strong>
+        </section>
+
+        <aside class="notice secondary" role="note">
+            <strong>{labels.accessHeading}</strong>
+            <p>{labels.accessNote}</p>
+        </aside>
+        <p class="footer">{labels.footer}</p>
+    </section>
+</template>
