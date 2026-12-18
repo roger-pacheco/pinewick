@@ -1,0 +1,72 @@
+<template>
+    <article class="status-card">
+        <header class="heading-row">
+            <div>
+                <p class="eyebrow">{labels.prototypeBadge}</p>
+                <h2>{labels.title}</h2>
+            </div>
+        </header>
+
+        <p class="notice" role="note">{labels.notice}</p>
+
+        <div class="scenario-actions" role="group" aria-label={labels.currentLabel}>
+            <button class="scenario-button" type="button" aria-pressed={isPendingScenario} data-scenario="pending" onclick={handleScenarioChange}>{labels.pendingScenarioButton}</button>
+            <button class="scenario-button" type="button" aria-pressed={isCreditedScenario} data-scenario="credited" onclick={handleScenarioChange}>{labels.creditedScenarioButton}</button>
+        </div>
+
+        <section class="status-summary" aria-live="polite">
+            <p class="eyebrow">{labels.currentLabel}</p>
+            <h3>{currentStatusLabel}</h3>
+            <p>{currentStatusNote}</p>
+        </section>
+
+        <ol class="timeline" aria-label={labels.title}>
+            <template for:each={timelineSteps} for:item="step">
+                <li key={step.key} class={step.cssClass} aria-current={step.ariaCurrent}>
+                    <span class="step-marker" aria-hidden="true"></span>
+                    <span>{step.label}</span>
+                </li>
+            </template>
+        </ol>
+
+        <section class="line-card">
+            <h3>{labels.linesHeading}</h3>
+            <dl>
+                <div>
+                    <dt>{labels.itemLabel}</dt>
+                    <dd>{labels.itemValue}</dd>
+                </div>
+                <div>
+                    <dt>{labels.receiptLabel}</dt>
+                    <dd>{receiptStatus}</dd>
+                </div>
+            </dl>
+            <div class="credit-details">
+                <h4>{labels.creditLabel}</h4>
+                <template if:true={hasConfirmedCredit}>
+                    <dl>
+                        <div>
+                            <dt>{labels.creditMemoNumberLabel}</dt>
+                            <dd>{labels.creditMemoNumber}</dd>
+                        </div>
+                        <div>
+                            <dt>{labels.creditAmountLabel}</dt>
+                            <dd>{labels.creditAmount}</dd>
+                        </div>
+                    </dl>
+                </template>
+                <template if:false={hasConfirmedCredit}>
+                    <p>{labels.creditPending}</p>
+                </template>
+            </div>
+        </section>
+
+        <dl class="refresh-detail">
+            <div>
+                <dt>{labels.refreshLabel}</dt>
+                <dd>{labels.refreshValue}</dd>
+            </div>
+        </dl>
+        <p class="footer-note">{labels.footer}</p>
+    </article>
+</template>

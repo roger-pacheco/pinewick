@@ -1,0 +1,155 @@
+:host {
+    display: block;
+    color: var(--dxp-g-root-contrast);
+    font: inherit;
+}
+
+.status-card {
+    background: var(--dxp-g-root);
+    border: 1px solid var(--dxp-g-neutral);
+    border-radius: 0.75rem;
+    padding: 1.25rem;
+}
+
+.heading-row,
+.scenario-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+}
+
+.heading-row {
+    justify-content: space-between;
+}
+
+h2,
+h3,
+h4,
+p {
+    margin: 0;
+}
+
+h2 {
+    font-size: 1.4rem;
+}
+
+h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+}
+
+.eyebrow {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    margin-bottom: 0.4rem;
+    text-transform: uppercase;
+}
+
+.notice,
+.status-summary,
+.line-card,
+.refresh-detail {
+    border: 1px solid var(--dxp-g-neutral);
+    border-radius: 0.5rem;
+    margin-top: 1rem;
+    padding: 1rem;
+}
+
+.notice {
+    border-inline-start: 0.3rem solid var(--dxp-g-brand);
+}
+
+.scenario-actions {
+    margin-top: 1rem;
+}
+
+.scenario-button {
+    background: var(--dxp-g-root);
+    border: 1px solid var(--dxp-g-neutral);
+    border-radius: 0.35rem;
+    color: var(--dxp-g-root-contrast);
+    cursor: pointer;
+    font: inherit;
+    padding: 0.6rem 0.85rem;
+}
+
+.scenario-button:hover,
+.scenario-button:focus-visible {
+    border-color: var(--dxp-g-brand);
+    outline: 2px solid var(--dxp-g-brand);
+    outline-offset: 2px;
+}
+
+.scenario-button[aria-pressed="true"] {
+    border-color: var(--dxp-g-brand);
+    font-weight: 700;
+}
+
+.status-summary {
+    background: var(--dxp-g-root-1);
+}
+
+.timeline {
+    display: grid;
+    gap: 0.6rem;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    list-style: none;
+    margin: 1.25rem 0;
+    padding: 0;
+}
+
+.timeline-step {
+    border-top: 0.2rem solid var(--dxp-g-neutral);
+    padding-top: 0.6rem;
+    overflow-wrap: anywhere;
+}
+
+.timeline-step.complete {
+    border-color: var(--dxp-g-brand);
+    font-weight: 700;
+}
+
+.line-card dl,
+.refresh-detail dl,
+dl {
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    margin: 0.75rem 0 0;
+}
+
+dt {
+    font-weight: 700;
+}
+
+dd {
+    margin: 0.2rem 0 0;
+}
+
+.credit-details {
+    border-top: 1px solid var(--dxp-g-neutral);
+    margin-top: 1rem;
+    padding-top: 1rem;
+}
+
+.footer-note {
+    margin-top: 1rem;
+}
+
+@media (max-width: 40rem) {
+    .timeline {
+        grid-template-columns: 1fr;
+    }
+
+    .timeline-step {
+        border-top: 0;
+        border-inline-start: 0.2rem solid var(--dxp-g-neutral);
+        padding: 0.15rem 0 0.5rem 0.75rem;
+    }
+
+    .timeline-step.complete {
+        border-inline-start-color: var(--dxp-g-brand);
+    }
+}
