@@ -54,7 +54,7 @@ const DEMO_STANDARD_RATE = 0.15;
 const DEMO_SCENARIOS = Object.freeze({
     mixed: [
         { key: 'standard', name: lineStandard, quantity: 1, extendedPrice: 250, accountRate: 0.15, treatment: 'fee', reasonText: standardReason },
-        { key: 'zero', name: lineZero, quantity: 2, extendedPrice: 160, accountRate: 0, treatment: 'fee', reasonText: zeroReason },
+        { key: 'zero', name: lineZero, quantity: 2, extendedPrice: 1100, accountRate: '0', treatment: 'fee', reasonText: zeroReason },
         { key: 'blank', name: lineBlank, quantity: 1, extendedPrice: 120, accountRate: null, treatment: 'fee', reasonText: blankReason },
         { key: 'wrong', name: lineWrong, quantity: 1, extendedPrice: 150, treatment: 'companyError', reasonText: wrongReason }
     ],
@@ -68,7 +68,7 @@ const DEMO_SCENARIOS = Object.freeze({
         { key: 'five', name: lineFive, quantity: 1, extendedPrice: 160, accountRate: 0.05, treatment: 'fee', reasonText: fiveReason }
     ],
     blank: [
-        { key: 'blank', name: lineBlank, quantity: 1, extendedPrice: 100, accountRate: null, treatment: 'fee', reasonText: blankReason }
+        { key: 'blank', name: lineBlank, quantity: 1, extendedPrice: 100, accountRate: '   ', treatment: 'fee', reasonText: blankReason }
     ],
     wrong: [
         { key: 'wrong', name: lineWrong, quantity: 1, extendedPrice: 45, treatment: 'companyError', reasonText: wrongReason }
@@ -100,6 +100,18 @@ function formatRate(value) {
     return new Intl.NumberFormat('en-US', { style: 'percent', maximumFractionDigits: 0 }).format(value);
 }
 
+function formatRateDisplay(result) {
+    if (result.treatment === 'waived') {
+        return waivedTreatment;
+    }
+    if (result.rate === null) {
+        return rateUnavailable;
+    }
+    return result.treatment === 'fallback'
+        ? `${formatRate(result.rate)} · ${fallbackTreatment}`
+        : formatRate(result.rate);
+}
+
 function calculateDemoFee(line) {
     if (line.treatment === 'warranty') {
         return { rate: null, amount: null, treatment: 'warranty' };
@@ -108,9 +120,11 @@ function calculateDemoFee(line) {
         return { rate: 0, amount: 0, treatment: 'waived' };
     }
 
-    // Preserve explicit numeric zero; only null/undefined uses the illustrative standard fallback.
-    const hasContractRate = typeof line.accountRate === 'number' && Number.isFinite(line.accountRate);
-    const rate = hasContractRate ? line.accountRate : DEMO_STANDARD_RATE;
+    // Capstone assumption: an explicit rate may arrive as numeric text across a serialization boundary; QA representation is unverified.
+    const rawRate = typeof line.accountRate === 'string' ? line.accountRate.trim() : line.accountRate;
+    const normalizedRate = typeof rawRate === 'string' && rawRate !== '' ? Number(rawRate) : rawRate;
+    const hasContractRate = typeof normalizedRate === 'number' && Number.isFinite(normalizedRate);
+    const rate = hasContractRate ? normalizedRate : DEMO_STANDARD_RATE;
     const amount = Math.round(line.extendedPrice * rate * 100) / 100;
     return {
         rate,
@@ -151,13 +165,7 @@ export default class SyntheticReturnFeePreview extends LightningElement {
                 warranty: warrantyTreatment
             };
             const amountDisplay = result.amount === null ? rateUnavailable : formatCurrency(result.amount);
-            const rateDisplay = result.treatment === 'waived'
-                ? waivedTreatment
-                : result.rate === null
-                    ? rateUnavailable
-                    : line.accountRate === null || typeof line.accountRate === 'undefined'
-                        ? `${formatRate(result.rate)} · ${fallbackTreatment}`
-                        : formatRate(result.rate);
+            const rateDisplay = formatRateDisplay(result);
             return {
                 ...line,
                 key: `${this.selectedScenario}-${line.key}`,
