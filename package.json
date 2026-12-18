@@ -1,0 +1,12 @@
+{
+  "name": "pinewick-salesforce",
+  "private": true,
+  "scripts": {
+    "test": "npm run test:unit && npm run test:rpa-10-state",
+    "test:unit": "sfdx-lwc-jest",
+    "test:rpa-10-state": "node scripts/test-rpa-10-pending-feedback.cjs"
+  },
+  "devDependencies": {
+    "@salesforce/sfdx-lwc-jest": "8.0.2"
+  }
+}
