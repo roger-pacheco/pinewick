@@ -1,0 +1,155 @@
+<template>
+    <section class="selector" aria-labelledby="selector-title">
+        <p class="eyebrow">{labels.header}</p>
+        <header class="heading">
+            <h1 id="selector-title">{labels.title}</h1>
+            <span class="tag">{labels.badge}</span>
+        </header>
+        <p class="intro">{labels.intro}</p>
+
+        <aside class="policy-note secondary-note" role="note">
+            <strong>{labels.scenarioAccountLabel}:</strong> {labels.scenarioAccountValue} · {labels.scenarioTermsLabel}: {labels.scenarioTermsValue}<br />
+            <strong>{labels.scenarioFeeLabel}:</strong> {labels.scenarioFeeValue}
+        </aside>
+
+        <section class="order-card" aria-label={labels.orderLabel}>
+            <div>
+                <span class="field-label">{labels.orderNumber}</span>
+                <strong>{labels.orderNumberValue}</strong>
+            </div>
+            <div>
+                <span class="field-label">{labels.orderDate}</span>
+                <strong>{orderDateDisplay}</strong>
+            </div>
+        </section>
+
+        <aside class="policy-note" role="note">{policyMessage}</aside>
+        <aside class="policy-note secondary-note" role="note">{labels.exclusionNote}</aside>
+        <template if:true={canReview}>
+            <aside class="policy-note secondary-note" role="note" aria-label={labels.feePreviewHeading}>
+                <strong>{labels.feePreviewHeading}</strong>
+                <ul>
+                    <template for:each={selectedLines} for:item="line">
+                        <li key={line.id}>{line.feeSummaryText}</li>
+                    </template>
+                </ul>
+                <p><strong>{labels.feeTotalLabel}:</strong> {selectedFeeTotalDisplay}</p>
+                <p>{blankFeeComparisonText}</p>
+                <p>{labels.feeFallbackNote}</p>
+            </aside>
+        </template>
+
+        <section class="line-list" aria-label={labels.selectionAria}>
+            <template for:each={lines} for:item="line">
+                <article key={line.id} class={line.rowClass}>
+                    <div class="line-heading">
+                        <div class="line-choice">
+                            <input
+                                id={line.checkboxId}
+                                type="checkbox"
+                                checked={line.selected}
+                                disabled={line.disabled}
+                                data-line-id={line.id}
+                                aria-label={line.selectionAriaLabel}
+                                onchange={handleSelectionChange} />
+                            <label for={line.checkboxId}>{line.lineNumber}</label>
+                        </div>
+                        <span class={line.statusClass}>{line.statusLabel}</span>
+                    </div>
+
+                    <div class="product-block">
+                        <span class="field-label">{labels.partNumberLabel}</span>
+                        <strong>{line.sku}</strong>
+                        <span class="product-name">{line.product}</span>
+                    </div>
+
+                    <dl class="facts">
+                        <div>
+                            <dt>{labels.categoryLabel}</dt>
+                            <dd>{line.category}</dd>
+                        </div>
+                        <div>
+                            <dt>{labels.shipDateLabel}</dt>
+                            <dd>{line.shipDateDisplay}</dd>
+                        </div>
+                        <div>
+                            <dt>{labels.shippedLabel}</dt>
+                            <dd>{line.shippedQty}</dd>
+                        </div>
+                        <div>
+                            <dt>{labels.availableLabel}</dt>
+                            <dd>{line.availableQty}</dd>
+                        </div>
+                        <div>
+                            <dt>{labels.windowLabel}</dt>
+                            <dd>{line.windowDays} · {line.windowName}</dd>
+                        </div>
+                    </dl>
+
+                    <div class="eligibility" aria-live="polite">
+                        <span class="field-label">{labels.eligibilityLabel}</span>
+                        <p>{line.reason}</p>
+                    </div>
+
+                    <div class="quantity-control">
+                        <label for={line.quantityId}>{labels.requestedLabel}</label>
+                        <input
+                            id={line.quantityId}
+                            type="number"
+                            min="1"
+                            max={line.maxReturnQty}
+                            step="1"
+                            value={line.requestedQty}
+                            disabled={line.disabled}
+                            data-line-id={line.id}
+                            aria-label={line.quantityAriaLabel}
+                            onchange={handleQuantityChange} />
+                    </div>
+                </article>
+            </template>
+        </section>
+
+        <aside class="policy-note secondary-note" role="note">{labels.hazmatNote}</aside>
+
+        <section class="selection-summary" aria-live="polite">
+            <p>{selectionSummaryText}</p>
+            <div class="actions">
+                <button class="button" type="button" onclick={handleReview} disabled={reviewDisabled}>
+                    {labels.reviewButton}
+                </button>
+                <button class="button secondary" type="button" onclick={handleReset}>
+                    {labels.resetButton}
+                </button>
+            </div>
+        </section>
+
+        <template if:true={hasReviewed}>
+            <section class="review-panel" aria-labelledby="review-heading" aria-live="polite">
+                <h2 id="review-heading">{labels.reviewHeading}</h2>
+                <p>{labels.reviewBody}</p>
+                <ul>
+                    <template for:each={selectedLines} for:item="line">
+                        <li key={line.id}>{line.lineNumber} · {line.sku} · {line.requestedQty}</li>
+                    </template>
+                </ul>
+                <template if:true={hasSubmitted}>
+                    <aside class="policy-note" role="status">
+                        <strong>{labels.submittedHeading}</strong>
+                        <p>{labels.submittedBody}</p>
+                        <span class="field-label">{labels.localReferenceLabel}</span>
+                        <strong>{labels.localReferenceValue}</strong>
+                    </aside>
+                </template>
+                <template if:false={hasSubmitted}>
+                    <div class="actions">
+                        <button class="button" type="button" onclick={handleLocalSubmit}>
+                            {labels.submitLocal}
+                        </button>
+                    </div>
+                </template>
+            </section>
+        </template>
+
+        <p class="footer">{labels.footer}</p>
+    </section>
+</template>
