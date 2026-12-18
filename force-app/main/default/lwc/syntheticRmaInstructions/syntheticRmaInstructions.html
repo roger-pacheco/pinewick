@@ -1,0 +1,104 @@
+<template>
+    <main class="page" aria-labelledby="page-title">
+        <p class="eyebrow">{labels.kicker}</p>
+        <header class="header">
+            <div>
+                <h1 id="page-title">{labels.title}</h1>
+                <p class="intro">{labels.intro}</p>
+            </div>
+            <span class="badge">{labels.demoBadge}</span>
+        </header>
+
+        <aside class="notice" role="note">
+            <strong>{labels.demoNoticeHeading}</strong>
+            <p>{labels.demoNotice}</p>
+        </aside>
+
+        <section class="scenario" aria-label={labels.scenarioLabel}>
+            <label for="scenario-select">{labels.scenarioLabel}</label>
+            <select id="scenario-select" value={selectedScenario} onchange={handleScenarioChange} disabled={isRequestLocked}>
+                <template for:each={scenarioOptions} for:item="option">
+                    <option key={option.value} value={option.value}>{option.label}</option>
+                </template>
+            </select>
+            <p class="policy-note">{labels.sameDayNote}</p>
+        </section>
+
+        <section class="approval" aria-live="polite">
+            <div>
+                <span class="field-label">{labels.approvalLabel}</span>
+                <strong>{approvalDisplay}</strong>
+            </div>
+            <p>{labels.approvalNote}</p>
+        </section>
+
+        <section class="lines" aria-label={labels.linesLabel}>
+            <h2>{labels.linesHeading}</h2>
+            <template for:each={returnLines} for:item="line">
+                <article key={line.key} class="line-card">
+                    <div class="line-heading">
+                        <div>
+                            <span class="field-label">{labels.lineLabel}</span>
+                            <h3>{line.item}</h3>
+                        </div>
+                        <span class="quantity">{labels.quantityLabel}: {line.quantity}</span>
+                    </div>
+                    <div class="method">
+                        <span class="field-label">{labels.methodLabel}</span>
+                        <strong>{line.methodTitle}</strong>
+                        <p>{line.methodDetails}</p>
+                    </div>
+                    <template if:true={line.isDropOff}>
+                        <div class="branch-note">
+                            <strong>{labels.homeBranchLabel}</strong>
+                            <p>{homeBranchDisplay}</p>
+                            <label for={line.arrivalInputId}>{labels.expectedArrivalLabel}</label>
+                            <input
+                                id={line.arrivalInputId}
+                                type="date"
+                                value={expectedArrivalDate}
+                                onchange={handleExpectedArrivalChange} />
+                            <p>{line.branchNoticeText}</p>
+                        </div>
+                    </template>
+                </article>
+            </template>
+        </section>
+
+        <section class="workflow" aria-live="polite">
+            <div class="workflow-heading">
+                <h2>{labels.requestStatusHeading}</h2>
+                <span class={statusClass}>{statusDisplay}</span>
+            </div>
+            <p>{statusMessage}</p>
+            <p class="reference"><span class="field-label">{labels.requestReferenceLabel}</span> {requestReferenceDisplay}</p>
+            <template if:true={hasRmaNumber}>
+                <p class="rma-number"><span class="field-label">{labels.rmaNumberLabel}</span> <strong>{rmaNumberDisplay}</strong></p>
+            </template>
+            <div class="actions">
+                <button class="button primary" type="button" onclick={handleSubmitDemo} disabled={submitDisabled}>
+                    {labels.submitButton}
+                </button>
+                <template if:true={showResponseAction}>
+                    <button class="button secondary" type="button" onclick={handleResolveResponse}>
+                        {labels.responseButton}
+                    </button>
+                </template>
+                <template if:true={showReconcileAction}>
+                    <button class="button secondary" type="button" onclick={handleReconcile}>
+                        {labels.reconcileButton}
+                    </button>
+                </template>
+                <button class="button text-button" type="button" onclick={handleReset} disabled={isRequestLocked}>
+                    {labels.resetButton}
+                </button>
+            </div>
+        </section>
+
+        <aside class="notice secondary" role="note">
+            <strong>{labels.creditHeading}</strong>
+            <p>{labels.creditNote}</p>
+        </aside>
+        <p class="footer">{labels.footer}</p>
+    </main>
+</template>
