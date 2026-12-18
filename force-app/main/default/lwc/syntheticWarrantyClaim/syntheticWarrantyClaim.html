@@ -1,0 +1,70 @@
+<template>
+    <article class="claim-card">
+        <p class="eyebrow">{labels.prototypeBadge}</p>
+        <h2>{labels.title}</h2>
+        <p class="notice" role="note">{labels.notice}</p>
+
+        <section class="order-summary">
+            <h3>{labels.orderHeading}</h3>
+            <p>{labels.orderValue}</p>
+            <dl>
+                <div>
+                    <dt>{labels.modelLabel}</dt>
+                    <dd>{labels.modelValue}</dd>
+                </div>
+                <div>
+                    <dt>{labels.purchaseDateLabel}</dt>
+                    <dd>{labels.purchaseDateValue}</dd>
+                </div>
+            </dl>
+        </section>
+
+        <form onsubmit={handleSubmit}>
+            <lightning-input
+                label={labels.serialLabel}
+                value={serialNumber}
+                data-field="serialNumber"
+                required
+                onchange={handleFieldChange}>
+            </lightning-input>
+            <lightning-input
+                type="date"
+                label={labels.inServiceDateLabel}
+                value={inServiceDate}
+                data-field="inServiceDate"
+                required
+                onchange={handleFieldChange}>
+            </lightning-input>
+            <lightning-textarea
+                label={labels.problemLabel}
+                value={problemDescription}
+                data-field="problemDescription"
+                required
+                onchange={handleFieldChange}>
+            </lightning-textarea>
+            <div class="evidence-field">
+                <label for="demo-evidence">{labels.evidenceLabel}</label>
+                <input id="demo-evidence" type="file" accept="image/*" onchange={handleEvidenceChange}>
+                <p>{labels.evidenceNotice}</p>
+                <template if:true={hasEvidenceName}>
+                    <p>{labels.evidenceSelectedLabel}: {selectedEvidenceName}</p>
+                </template>
+            </div>
+            <template if:true={hasValidationMessage}>
+                <p class="validation" role="alert">{labels.validationMessage}</p>
+            </template>
+            <button class="submit-button" type="submit" disabled={claimSubmitted}>{labels.submitButton}</button>
+        </form>
+
+        <template if:true={claimSubmitted}>
+            <section class="result-card" aria-live="polite">
+                <h3>{labels.submittedHeading}</h3>
+                <p>{labels.submittedStatus}</p>
+                <p>{labels.manufacturerStatus}</p>
+                <p>{labels.approvalStatus}</p>
+                <p class="notice">{labels.resultNotice}</p>
+            </section>
+        </template>
+        <p class="footer-note">{labels.footer}</p>
+    </article>
+</template>
