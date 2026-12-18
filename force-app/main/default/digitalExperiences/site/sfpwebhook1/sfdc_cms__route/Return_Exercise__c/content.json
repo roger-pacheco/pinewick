@@ -1,0 +1,12 @@
+{
+  "type" : "sfdc_cms__route",
+  "title" : "Return Exercise",
+  "contentBody" : {
+    "activeViewId" : "Return_Exercise",
+    "configurationTags" : [ ],
+    "pageAccess" : "RequiresLogin",
+    "routeType" : "custom-return-exercise",
+    "urlPrefix" : "return-exercise"
+  },
+  "urlName" : "return-exercise"
+}

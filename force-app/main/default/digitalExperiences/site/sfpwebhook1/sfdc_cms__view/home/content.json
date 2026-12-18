@@ -1,0 +1,73 @@
+{
+  "type" : "sfdc_cms__view",
+  "title" : "Home",
+  "contentBody" : {
+    "component" : {
+      "children" : [ {
+        "children" : [ {
+          "attributes" : {
+            "backgroundImageConfig" : "",
+            "backgroundImageOverlay" : "rgba(0,0,0,0)",
+            "componentSpacerSize" : "",
+            "dxpStyle" : { },
+            "layoutDirectionDesktop" : "row",
+            "layoutDirectionMobile" : "column",
+            "layoutDirectionTablet" : "column",
+            "maxContentWidth" : "",
+            "sectionColumnGutterWidth" : "",
+            "sectionConfig" : "{\"UUID\":\"6a0d0a5b-d2e8-42a5-8779-dbe663c0a471\",\"columns\":[{\"UUID\":\"bd36184a-5564-4f60-83c7-596c32c56b18\",\"columnName\":\"Column 1\",\"columnKey\":\"col1\",\"columnWidth\":\"12\",\"seedComponents\":null}]}",
+            "sectionMinHeight" : "",
+            "sectionVerticalAlign" : "flex-start"
+          },
+          "children" : [ {
+            "children" : [ {
+              "attributes" : {
+                "dxpStyle" : { },
+                "imageInfos" : "",
+                "richTextValue" : "<div style=\"font-family:var(--dxp-g-root-font-family);color:var(--dxp-g-root-contrast);background:var(--dxp-g-root);\"><header style=\"display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;padding:1.25rem clamp(1rem,5vw,4rem);border-bottom:1px solid var(--dxp-g-neutral-2);\"><a href=\"./\" aria-label=\"Pinewick home\" style=\"display:flex;flex-direction:column;color:var(--dxp-g-root-contrast);text-decoration:none;\"><strong style=\"font-size:1.35rem;letter-spacing:.02em;\">Pinewick</strong><span style=\"font-size:.78rem;\">Returns &amp; warranty</span></a><nav aria-label=\"Main navigation\" style=\"display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.5rem;\"><a href=\"#how-it-works\" style=\"color:var(--dxp-g-root-contrast);text-decoration:none;padding:.5rem;\">How it works</a><a href=\"return-exercise\" style=\"display:inline-block;background:var(--dxp-g-brand-1);color:var(--dxp-g-brand-contrast-1);font-weight:700;text-decoration:none;padding:.75rem 1rem;border-radius:var(--dxp-s-button-border-radius,4px);\">Test the experience</a></nav></header><main id=\"main-content\"><section id=\"home\" style=\"padding:clamp(3rem,8vw,7rem) clamp(1rem,8vw,7rem);background:var(--dxp-g-brand-1);color:var(--dxp-g-brand-contrast-1);\"><p style=\"margin:0 0 1rem;font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;\">Pinewick buyer experience</p><h1 style=\"max-width:760px;margin:0;font-size:clamp(2.5rem,6vw,4.5rem);line-height:1.05;\">Returns, made straightforward.</h1><p style=\"max-width:620px;margin:1.5rem 0 2rem;font-size:1.15rem;line-height:1.6;\">Explore a guided return experience built around clear choices, helpful eligibility details, and a simple next step.</p><a href=\"return-exercise\" style=\"display:inline-block;background:var(--dxp-g-root);color:var(--dxp-g-root-contrast);font-weight:700;text-decoration:none;padding:1rem 1.35rem;border-radius:var(--dxp-s-button-border-radius,4px);\">Start the return test <span aria-hidden=\"true\">→</span></a><p style=\"margin:1rem 0 0;font-size:.9rem;\">Sign-in required · Exercise data only</p></section><section id=\"how-it-works\" style=\"padding:clamp(2.5rem,6vw,5rem) clamp(1rem,8vw,7rem);\"><p style=\"margin:0 0 .5rem;color:var(--dxp-g-brand);font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;\">A clear path forward</p><h2 style=\"margin:.25rem 0 1rem;font-size:clamp(1.75rem,4vw,2.5rem);\">Explore the return journey</h2><p style=\"max-width:720px;margin:0 0 2rem;line-height:1.7;\">Use the exercise to review sample order lines, explore return eligibility, and see how the selection experience guides a buyer through the next step.</p><a href=\"return-exercise\" style=\"color:var(--dxp-g-brand);font-weight:700;text-decoration:underline;text-underline-offset:.2em;\">Open the return test</a></section></main><footer style=\"display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;padding:1.5rem clamp(1rem,5vw,4rem);border-top:1px solid var(--dxp-g-neutral-2);\"><div><strong>Pinewick</strong><p style=\"margin:.35rem 0 0;font-size:.9rem;\">Returns &amp; warranty exercise</p></div><nav aria-label=\"Footer navigation\" style=\"display:flex;flex-wrap:wrap;gap:.75rem 1.25rem;\"><a href=\"./\" style=\"color:var(--dxp-g-root-contrast);\">Home</a><a href=\"return-exercise\" style=\"color:var(--dxp-g-root-contrast);\">Test the experience</a></nav><p style=\"width:100%;margin:0;font-size:.8rem;\">Training experience · Sample data only</p></footer></div>"
+              },
+              "definition" : "community_builder:htmlEditor",
+              "id" : "d1cce4da-9a9a-476f-9a1b-a75327ea9335",
+              "type" : "component"
+            } ],
+            "id" : "bd36184a-5564-4f60-83c7-596c32c56b18",
+            "name" : "col1",
+            "title" : "Column 1",
+            "type" : "region"
+          } ],
+          "definition" : "community_layout:section",
+          "id" : "6a0d0a5b-d2e8-42a5-8779-dbe663c0a471",
+          "type" : "component"
+        } ],
+        "id" : "a145c5ef-46f8-4b35-9b49-41cb7636a4f1",
+        "name" : "content",
+        "title" : "Content",
+        "type" : "region"
+      }, {
+        "children" : [ {
+          "attributes" : {
+            "customHeadTags" : "",
+            "description" : "",
+            "dxpStyle" : { },
+            "pageTitle" : "Pinewick | Returns & Warranty",
+            "recordId" : "{!recordId}"
+          },
+          "definition" : "community_builder:seoAssistant",
+          "id" : "6cd63f8d-0ef0-425a-8beb-2f04dcfd7867",
+          "type" : "component"
+        } ],
+        "id" : "b89b57d6-cc3d-41c3-90ab-c2640b3314d1",
+        "name" : "sfdcHiddenRegion",
+        "title" : "sfdcHiddenRegion",
+        "type" : "region"
+      } ],
+      "definition" : "community_layout:sldsFlexibleLayout",
+      "id" : "a7483d2e-a35e-4f33-8055-97abafdae046",
+      "type" : "component"
+    },
+    "dataProviders" : [ ],
+    "themeLayoutType" : "Inner",
+    "viewType" : "home"
+  },
+  "urlName" : "home"
+}
